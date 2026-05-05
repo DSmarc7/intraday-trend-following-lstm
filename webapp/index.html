@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intraday Trend-Following Dashboard | LSTM Enhancement</title>
+<link rel="stylesheet" href="style.css">
+<!-- Highcharts Stock + Heatmap modules -->
+<script src="https://code.highcharts.com/stock/highstock.js"></script>
+<script src="https://code.highcharts.com/stock/modules/data.js"></script>
+<script src="https://code.highcharts.com/stock/indicators/indicators.js"></script>
+<script src="https://code.highcharts.com/modules/heatmap.js"></script>
+<script src="https://code.highcharts.com/modules/exporting.js"></script>
+<script src="https://code.highcharts.com/modules/accessibility.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container">
+    <div class="brand">
+      <span class="logo">📈</span>
+      <div>
+        <h1>Intraday Trend-Following Dashboard</h1>
+        <p class="subtitle">
+          Event-driven backtest engine with LSTM enhancement &middot;
+          5-min bars on 5 global equity indices
+        </p>
+      </div>
+    </div>
+    <div class="links">
+      <a href="https://github.com/" target="_blank" rel="noopener">GitHub repo</a>
+      <a href="report/main.pdf" target="_blank" rel="noopener">Read paper (PDF)</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ============================================================ -->
+  <section class="section">
+    <h2>1. Out-of-sample portfolio equity</h2>
+    <p class="muted">
+      Equity curves of all six models on the OOS test set (last 12 trading
+      days), uniform weighting across the five indices. The LSTM
+      enhancement (purple) outperforms the baseline cumulatively.
+    </p>
+    <div id="portfolioChart" class="chart"></div>
+  </section>
+
+  <!-- ============================================================ -->
+  <section class="section">
+    <h2>2. Per-asset analysis</h2>
+    <p class="muted">
+      Select an index and a model to inspect the strategy's behaviour bar
+      by bar. The candlestick chart shows OOS price action; coloured
+      bands beneath indicate long (green) / short (red) positions.
+    </p>
+    <div class="controls">
+      <div class="control-group">
+        <label for="tickerSelect">Index</label>
+        <select id="tickerSelect"></select>
+      </div>
+      <div class="control-group">
+        <label for="modelSelect">Position overlay</label>
+        <select id="modelSelect">
+          <option value="Baseline">Baseline</option>
+          <option value="LSTM" selected>LSTM</option>
+        </select>
+      </div>
+    </div>
+    <div id="priceChart" class="chart"></div>
+    <div id="equityCompareChart" class="chart"></div>
+  </section>
+
+  <!-- ============================================================ -->
+  <section class="section">
+    <h2>3. Performance metrics</h2>
+    <p class="muted">
+      All metrics computed on the OOS test set, net of transaction costs
+      (1bp per leg). Sharpe is annualised, Max DD is the worst peak-to-trough
+      drawdown.
+    </p>
+    <div class="metrics-table-wrapper">
+      <table id="metricsTable">
+        <thead>
+          <tr>
+            <th>Ticker</th>
+            <th>Model</th>
+            <th>Total Return</th>
+            <th>Sharpe</th>
+            <th>Max DD</th>
+            <th>Sortino</th>
+            <th>Avg Daily Trades</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <section class="section">
+    <h2>4. PnL Gain vs. Baseline</h2>
+    <p class="muted">
+      For each (model, ticker) pair: (model net return) − (baseline net
+      return), in percentage points. Green = ML adds value, red = ML
+      hurts. Replicates Table&nbsp;4 of E-TRENDS (Buchanan &amp; Benhamou, 2025).
+    </p>
+    <div id="pnlGainHeatmap" class="chart" style="height: 380px;"></div>
+  </section>
+
+  <!-- ============================================================ -->
+  <section class="section about">
+    <h2>About this project</h2>
+    <p>
+      This dashboard accompanies the project report
+      <em>"Intraday Trend-Following with LSTM Enhancement"</em>, completed
+      for the Systematic Trading module by Daniel Bloch
+      (VinUniversity &amp; Paris&nbsp;Sorbonne). The full source code is open
+      on GitHub, including a unit-tested event-driven backtest engine in
+      Python, classical ML benchmarks (OLS / Ridge / Lasso / LightGBM),
+      a 2-layer LSTM trained per asset, and a calibrated synthetic data
+      generator for sandbox reproducibility. The methodology is adapted
+      from the E-TRENDS framework of Buchanan &amp; Benhamou (2025).
+    </p>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>
+      Built with <a href="https://www.highcharts.com" target="_blank">
+      Highcharts Stock</a>. Data: 5-min bars over 60 calendar days,
+      generated by a calibrated synthetic engine in this demo
+      (production mode uses Yahoo Finance).
+    </p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

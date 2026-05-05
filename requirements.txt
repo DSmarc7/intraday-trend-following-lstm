@@ -1,0 +1,13 @@
+numpy>=1.26,<2
+pandas>=2.0,<2.3
+scipy>=1.11
+matplotlib>=3.7
+seaborn>=0.13
+scikit-learn>=1.4
+lightgbm>=4.0
+statsmodels>=0.14
+yfinance>=0.2
+pyarrow>=14.0
+torch>=2.0,<2.3
+tqdm>=4.66
+pytest>=7.4
